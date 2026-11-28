@@ -50,7 +50,7 @@ class LLMService:
 
     async def generate_answer_stream(self, question: str, context_docs: List[object]):
         # Format context
-        formatted_context = "\n\n".join([f"[Source: {doc.metadata.get('source', 'Unknown')}]\n{doc.page_content}" for doc in context_docs])
+        formatted_context = "\n\n".join([f"Document: {doc.metadata.get('source', 'Unknown')}\n{doc.page_content}" for doc in context_docs])
         
         # Use the central system prompt
         prompt = ChatPromptTemplate.from_messages([

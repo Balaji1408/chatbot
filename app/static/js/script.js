@@ -379,9 +379,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function formatText(text) {
-        // Simple formatter for newlines and basic markdown-like bold
-        // Enhanced: Handle basic code blocks or bolding
-        let formatted = text
+        // Strip inline source citations (sources are listed separately)
+        let cleaned = text
+            .replace(/\*?\[Source:[^\]]*\]\*?/gi, '')
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n');
+
+        let formatted = cleaned
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;");

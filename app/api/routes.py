@@ -56,22 +56,6 @@ async def chat_stream(
         except Exception as e:
             yield f"\n\n[Error generating response: {str(e)}]"
             
-        # Send sources at the end
-        valid_sources = []
-        seen_sources = set()
-        for doc in relevant_docs:
-            source = doc.metadata.get('source', 'unknown')
-            if source in ["Budgie_User Manual &FAQ.pdf", "Budgie CE User Manual & FAQ.pdf", "Budgie CE User Manual & FAQ.pdf.pdf"]:
-                continue
-            if source not in seen_sources:
-                valid_sources.append(source)
-                seen_sources.add(source)
-        
-        if valid_sources:
-            yield "\n\n**Sources:**\n"
-            for source in valid_sources:
-                yield f"- {source}\n"
-
     return StreamingResponse(response_generator(), media_type="text/plain")
 
 @router.post("/chat", response_model=ChatResponse)
