@@ -15,7 +15,9 @@ services:
       - key: USE_AWS_BEDROCK
         value: "False"
       - key: GROQ_MODEL
-        value: "llama-3.1-8b-instant"
+        value: "openai/gpt-oss-120b"
+      - key: GEMINI_EMBEDDING_MODEL
+        value: "models/gemini-embedding-001"
       - key: GROQ_API_KEY
         sync: false
       - key: GEMINI_API_KEY

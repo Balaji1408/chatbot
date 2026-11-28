@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     USE_GEMINI: bool = False
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-1.5-flash"
+    # text-embedding-004 was retired Jan 2026 — use gemini-embedding-001
+    GEMINI_EMBEDDING_MODEL: str = "models/gemini-embedding-001"
     
     # Groq Settings (Free Tier Available - Llama models)
     USE_GROQ: bool = True
